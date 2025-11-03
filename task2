@@ -1,0 +1,30 @@
+while True:
+    try:
+        n = int(input("Введіть кількість розділів (1-20): "))
+        if n <= 0:
+            print("❌ Кількість розділів не може бути від'ємною або нульовою!")
+        elif n > 20:
+            print("❌ Максимальна кількість розділів — 20!")
+        else:
+            break
+    except ValueError:
+        print("❌ Введено не ціле число! Спробуйте ще раз.")
+
+sort_method = input("Введіть метод сортування (asc - зростання, desc - спадання): ").strip().lower()
+
+sections = []
+
+for i in range(n):
+    name = input(f"Введіть назву розділу №{i+1}: ").strip()
+    sections.append(name)
+
+sections = list(set(sections))
+
+if sort_method == "desc":
+    sections.sort(reverse=True)
+else:
+    sections.sort()
+
+print("\n📚 Відсортовані унікальні розділи:")
+for section in sections:
+    print("-", section)
